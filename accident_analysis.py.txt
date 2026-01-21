@@ -1,0 +1,53 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load dataset
+data = pd.read_csv("accident_data.csv")
+
+print("Traffic Accident Data:\n")
+print(data)
+
+# 1. Accidents by Location
+location_count = data['Location'].value_counts()
+print("\nAccidents by Location:\n", location_count)
+
+plt.figure(figsize=(6,4))
+location_count.plot(kind='bar')
+plt.title("Accidents by Location")
+plt.xlabel("Location")
+plt.ylabel("Number of Accidents")
+plt.show()
+
+# 2. Accidents by Vehicle Type
+vehicle_count = data['Vehicle_Type'].value_counts()
+print("\nAccidents by Vehicle Type:\n", vehicle_count)
+
+plt.figure(figsize=(6,4))
+vehicle_count.plot(kind='pie', autopct='%1.1f%%')
+plt.title("Accidents by Vehicle Type")
+plt.ylabel("")
+plt.show()
+
+# 3. Accidents by Cause
+cause_count = data['Cause'].value_counts()
+print("\nAccidents by Cause:\n", cause_count)
+
+plt.figure(figsize=(6,4))
+cause_count.plot(kind='bar')
+plt.title("Accidents by Cause")
+plt.xlabel("Cause")
+plt.ylabel("Count")
+plt.show()
+
+# 4. Accidents by Severity
+severity_count = data['Severity'].value_counts()
+print("\nAccidents by Severity:\n", severity_count)
+
+plt.figure(figsize=(6,4))
+severity_count.plot(kind='bar')
+plt.title("Accidents by Severity")
+plt.xlabel("Severity")
+plt.ylabel("Count")
+plt.show()
+
+print("\nTraffic Accident Data Analysis and Visualization Completed Successfully!")
